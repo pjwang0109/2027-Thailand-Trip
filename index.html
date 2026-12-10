@@ -392,7 +392,7 @@
                             <option value="旅行神物">🐘 旅行神物</option>
                             <option value="其他">🪷 其他</option>
                         </select>
-                        <input id="new-pack-input" type="text" placeholder="新增自訂行李物品 (例如：拍立得、太陽眼鏡...)" required
+                        <input id="new-pack-input" type="text" placeholder="新增行李物品" required
                         class="flex-1 px-3.5 py-2.5 rounded-xl bg-silk border border-teakborder text-sm text-teak placeholder:text-sandmuted focus:outline-none focus:border-palm" />
                         <button type="submit" class="px-5 py-2.5 rounded-xl bg-palm text-silk text-sm font-medium hover:bg-palm/90 active:scale-[0.98] transition shrink-0 shadow-xs">
                         + 加入行李
@@ -1431,9 +1431,9 @@
                     ` : visibleItems.map(item => {
                     const isEditing = editingPackId === item.id;
                     return `
-                        <div class="flex items-start justify-between gap-2 p-1.5 -mx-1.5 rounded-xl transition hover:bg-bamboo/60 ${item.packed ? 'opacity-65' : ''}">
-                        <div class="flex items-start gap-2.5 flex-1 min-w-0">
-                            <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePacking('${item.id}')" class="thai-checkbox mt-0.5" />
+                        <div class="flex items-center justify-between gap-2 p-1.5 -mx-1.5 rounded-xl transition hover:bg-bamboo/60 ${item.packed ? 'opacity-65' : ''}">
+                        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                            <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePacking('${item.id}')" class="thai-checkbox" />
                             ${isEditing ? `
                             <div class="flex-1 flex flex-wrap items-center gap-1.5">
                                 <input id="edit-pack-input-${item.id}" type="text" value="${item.text.replace(/"/g, '&quot;')}"
@@ -1451,11 +1451,11 @@
 
                         ${!isEditing ? `
                         <div class="flex items-center gap-0.5 shrink-0">
-                            <button onclick="startEditPacking('${item.id}')" class="p-1.5 -mt-0.5 rounded-lg text-earth hover:text-teak hover:bg-bamboo transition" title="修改行李名稱">
+                            <button onclick="startEditPacking('${item.id}')" class="p-1.5 rounded-lg text-earth hover:text-teak hover:bg-bamboo transition" title="修改行李名稱">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                             </button>
                             <!-- 👇 新增這顆行李刪除按鈕 -->
-                            <button onclick="openDeleteModal('packing', '${item.id}')" class="p-1.5 -mt-0.5 rounded-lg text-sandmuted hover:text-thaimilk hover:bg-thaimilk-light transition" title="刪除此行李項目">
+                            <button onclick="openDeleteModal('packing', '${item.id}')" class="p-1.5 rounded-lg text-sandmuted hover:text-thaimilk hover:bg-thaimilk-light transition" title="刪除此行李項目">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </div>
